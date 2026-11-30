@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    container_name: api_voyages
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: sqlite:////app/voyages.db
+    volumes:
+      - ./voyages.db:/app/voyages.db
+    restart: unless-stopped
